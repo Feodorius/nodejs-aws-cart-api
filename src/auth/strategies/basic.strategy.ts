@@ -7,12 +7,18 @@ import { AuthService } from '../auth.service';
 
 @Injectable()
 export class BasicStrategy extends PassportStrategy(Strategy) {
-  constructor(private authService: AuthService) {
-    super();
+  constructor(private readonly authService: AuthService) {
+    super({ passReqToCallback: false });
   }
 
   async validate(username: string, pass: string): Promise<any> {
-    const user = this.authService.validateUser(username, pass);
+    const service = this.authService;
+
+    if (!service) {
+      throw new UnauthorizedException();
+    }
+
+    const user = await service.validateUser(username, pass);
 
     if (!user) {
       throw new UnauthorizedException();
