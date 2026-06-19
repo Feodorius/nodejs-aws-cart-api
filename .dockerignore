@@ -1,0 +1,29 @@
+# Installed by npm inside the container - including this would override the container's node_modules
+node_modules/
+
+# TypeScript compilation output - rebuilt inside the container during the build stage
+dist/
+
+# AWS CDK synthesis artifacts - infrastructure code not needed at runtime
+cdk.out/
+
+# Git repository metadata - version history is irrelevant inside the image
+.git/
+
+# Test files and coverage reports - not needed in a production image
+test/
+coverage/
+
+# Environment file with local secrets - env vars are injected via EB --envvars at deploy time
+.env
+
+# Editor and IDE configuration directories
+.vscode/
+.idea/
+
+# OS-generated metadata files
+.DS_Store
+Thumbs.db
+
+# Markdown documentation - not needed at runtime
+*.md
