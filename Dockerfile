@@ -8,7 +8,7 @@ WORKDIR /app
 # npm install does not depend on TypeScript source files - source changes won't invalidate this layer.
 COPY package*.json ./
 
-RUN npm ci
+RUN npm install
 
 # Copy source only after installing dependencies
 COPY tsconfig*.json nest-cli.json ./
@@ -24,7 +24,7 @@ WORKDIR /app
 # Copy package files and install only production dependencies
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+RUN npm install --omit=dev
 
 # Copy compiled output from builder stage
 COPY --from=builder /app/dist ./dist
